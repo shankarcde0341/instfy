@@ -1,0 +1,133 @@
+*{
+	margin : 0;
+	padding : 0;
+	box-sizing : border-box;
+}
+
+body{
+	background: #c5dfe8;
+	background: linear-gradient(90deg, rgba(197, 223, 232, 1) 27%, 
+				rgba(29, 182, 242, 1) 100%, rgba(237, 221, 83, 1) 89%);
+	
+	font-family : Arial, sans-serif;
+	min-height : 100vh;
+	
+	/*flexbox centering*/
+	display : flex;
+	justify-content: center;
+	align-items : center;
+}
+
+.container{
+	display : flex;
+	gap : 30px;
+	flex-wrap: wrap;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.form-card {
+	width: 350px;
+	background : #fff;
+	padding : 35px;
+	border-radius: 15px;
+	box-shadow : 0 10px 25px rgba(0,0,0,0.15);
+
+}
+
+.form-card h2{
+	text-align: center;
+	margin-bottom: 25px;
+	color: #333;
+}
+.input-group{
+	margin-bottom: 20px;
+	transition: 0.3s ease;
+}
+
+.input-group input{
+	width: 100%;
+	padding: 16px 20px;
+	font-size:16px;
+	color:#333;
+	background:#f8f9ff;
+	border: 2px solid transparent;
+	border-radius:14px;
+	outline:none;
+}
+
+.input-group input::placeholder {
+    color: #9aa0b4;
+    font-weight: 500;
+}
+
+
+/*Input focus effect */
+
+.input-group input:focus {
+	
+	border-color : #4f46e5;
+	box-shadow: 0 0 8px rgba(79,70,229,0.3);
+}
+
+.forgot-password{
+	text-align: center;
+	margin-top: 20px;
+	color: #666;
+	font-size: 15px;
+}
+
+.forgot-password a{
+	color: #6c63ff;
+	text-decoration: none;
+	font-weight: 600;
+	margin-left: 5px;
+	transition: all 0.3s ease;
+}
+
+.register-text {
+    text-align: center;
+    margin-top: 20px;
+    color: #666;
+    font-size: 15px;
+}
+
+.register-text a {
+    color: #6c63ff;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 5px;
+    transition: all 0.3s ease;
+}
+
+.register-text a:hover {
+    color: #4f46e5;
+	padding: 3px;
+	border-radius:3px;
+	transform: translateY(-1px);
+    
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg,#6c63ff,#8b5cf6);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(108, 99, 255, 0.35);
+}
+
+/* Hover Effect */
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(108, 99, 255, 0.45);
+}
