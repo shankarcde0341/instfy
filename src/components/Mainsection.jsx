@@ -118,18 +118,18 @@ function mainsection(){
                         Overview
                     </div>
                     <button className="dsi on">
-                        <i className="fa-solid fa-gauge-high" /> Dashboard
+                        <i className="fa-solid fa-gauge-high" /> Store
                     </button>
                     <button className="dsi">
-                        <i className="fa-solid fa-robot" /> Automation
+                        <i className="fa-solid fa-robot" /> Payments
                     </button>
                     <button className="dsi">
-                        <i className="fa-solid fa-chart-line" /> Analytics
+                        <i className="fa-solid fa-chart-line" /> Learn
                     </button>
                     <button className="dsi">
-                        <i className="fa-regular fa-comments" /> Conversations
+                        <i className="fa-regular fa-comments" /> Refer & Earn
                     </button>
-                    {/* <button class="dsi"><i class="fa-solid fa-bolt"></i> </button> */}
+                    
                     </div>
                     <div className="p-3">
                     <div className="row g-2 mb-3">
@@ -381,7 +381,7 @@ function mainsection(){
     {/* End of Social section */}
     {/* Start of Problem section */}
 
-    <section className="sp position-relative">
+    <section className="sp position-relative problem-section">
         <div className="aur aur-b"
             style={{ top: "50%", right: "-200px", transform: "translateY(-50%)" }}/>
         <div className="container position-relative" style={{ zIndex: 1 }}>
@@ -853,7 +853,7 @@ function mainsection(){
   />
   <div className="container position-relative" style={{ zIndex: 1 }}>
     <div className="text-center mb-5 rv">
-      <span className="slbl">Pricing</span>
+      <span className="slbl" style={{ background: "var(--tx2)"}}>Pricing</span>
       <h2 className="stitle">
         Simple, <span className="gt">transparent pricing</span>
       </h2>
@@ -986,14 +986,16 @@ function mainsection(){
             </span>
             Email support
           </div>
+          <span className="pbtn">
           <button
             className="boc btn w-100 py-2 mt-4"
             data-bs-toggle="offcanvas"
             data-bs-target="#lofc"
-            onClick={() => swTab('signup')}
-          >
+            onClick={() => swTab('Userlogin')}
+            style={{color: "var(--tx2)"}}>
             Start Free Trial
           </button>
+          </span>
         </div>
       </div>
       <div className="col-md-4">

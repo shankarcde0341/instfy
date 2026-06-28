@@ -1,12 +1,14 @@
-// React Router ka Link component page reload kiye bina navigation ke liye use hota hai
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 // useState React Hook hai jo component ke andar data/state manage karta hai
 import { useEffect, useRef, useState } from "react";
+import { useAuth } from "../context/AuthContext";
 
 function Dashboard() {
   const navigate = useNavigate();
   const profileMenuRef = useRef(null);
+  const { user, logout } = useAuth();
+
 
   // activeTab me current selected sidebar tab store hoga
   // Default value "overview" hai
@@ -19,9 +21,12 @@ function Dashboard() {
   };
 
   const handleLogout = () => {
+    logout();
     setIsProfileOpen(false);
-    navigate("/login");
+    navigate("/");
   };
+
+  const userInitial = user?.name?.charAt(0)?.toUpperCase() || "U";
 
   useEffect(() => {
     const closeProfileOnOutsideClick = (event) => {
@@ -110,13 +115,14 @@ function Dashboard() {
         <div className="db-bottom">
 
           {/* Link click karne par user login page par chala jayega */}
-          <Link
-            to="/login"
+          <button
+            type="button"
             className="db-nl"
             style={{ color: "#f87171" }}
+            onClick={handleLogout}
           >
             <i className="fa-solid fa-right-from-bracket"></i> Log Out
-          </Link>
+          </button>
         </div>
       </div>
       {/* ================= SIDEBAR END ================= */}
@@ -140,8 +146,8 @@ function Dashboard() {
             aria-expanded={isProfileOpen}
             aria-haspopup="menu"
           >
-            <div className="db-avatar">IN</div>
-            <span>Instfy Admin</span>
+            <div className="db-avatar">{userInitial}</div>
+            <span>{user?.name || "User"}</span>
             <i className="fa-solid fa-chevron-down fa-xs"></i>
           </button>
 
@@ -162,14 +168,14 @@ function Dashboard() {
                 fontSize: "1rem",
                 flexShrink: 0
               }}>
-              U
+              {userInitial}
             </div>
             <div>
               <div style={{ fontWeight: 700, fontSize: ".95rem" }} id="pdName">
-                User
+                {user?.name || "User"}
               </div>
               <div style={{ fontSize: ".78rem", color: "var(--tx3)" }} id="pdEmail">
-                user@email.com
+                {user?.email || "user@email.com"}
               </div>
               <div style={{ marginTop: 5 }}>
                 <span className="bst son" style={{ fontSize: ".68rem" }} id="pdPlan">
@@ -241,12 +247,11 @@ function Dashboard() {
             <button
               type="button"
               className="profile-menu-item danger"
-              onClick={handleLogout}
-            >
+              onClick={handleLogout}>
+
               <i
                 className="fa-solid fa-right-from-bracket"
-                style={{ color: "#f87171" }}
-              />
+                style={{ color: "#f87171" }} />
               Log Out
             </button>
           </div>
@@ -283,21 +288,6 @@ function Dashboard() {
                 </p>
               </div>
             </div>
-
-            {/* Dashboard Statistics Cards */}
-            {/* Ye cards important metrics show karte hain jaise {/* Active Agents */}
-
-            {/* <div className="row g-3 mb-4">
-              <div className="col-12 col-md-6 col-xl-3">
-                <div className="db-stat-card">
-                  <div className="db-stat-lbl">Active Agents</div>
-                  <div className="db-stat-val">4</div>
-                  <div className="db-stat-delta delta-up">
-                    +2 this week
-                  </div>
-                </div>
-              </div>
-            </div> */}
 
             {/* Recent Activity Table */}
             <div className="agent-card">

@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 function Userlogin() {
 
@@ -8,6 +10,8 @@ function Userlogin() {
 
 
     // ================= LOGIN STATES =================
+    const { login } = useAuth(); // Context se login le aaye
+    const navigate = useNavigate();
 
     // Login form ke input values ko store karta hai
     const [loginData, setLoginData] = useState({
@@ -33,6 +37,22 @@ function Userlogin() {
 
 
     // ================= INPUT HANDLERS =================
+
+    const readApiResponse = async (response) => {
+        const text = await response.text();
+
+        if (!text) {
+            throw new Error(
+                "Backend se empty response aaya. Please check backend server port 5000 par running hai."
+            );
+        }
+
+        try {
+            return JSON.parse(text);
+        } catch {
+            throw new Error("Backend ne JSON response nahi bheja. API route/proxy check karein.");
+        }
+    };
 
     // Login form ke input change hone par state update karta hai
     const handleLoginChange = (e) => {
@@ -78,7 +98,7 @@ function Userlogin() {
             });
 
             // Response ko JSON me convert karna
-            const data = await response.json();
+            const data = await readApiResponse(response);
 
             // Agar response success nahi hai to error throw karo
             if (!response.ok)
@@ -88,7 +108,9 @@ function Userlogin() {
             localStorage.setItem("token", data.token);
 
             // Success message
-            alert("Login Successful!");
+            login(data.user);
+            alert(`Welcome, ${data.user.name}!`);
+            navigate("/Dashboard");
 
         } catch (err) {
 
@@ -96,6 +118,9 @@ function Userlogin() {
             setLoginError(err.message);
         }
     };
+
+    // Default mein password hide rahega (false)
+        const [showPassword, setShowPassword] = useState(false);
 
 
     // ================= SIGNUP SUBMIT =================
@@ -125,7 +150,7 @@ function Userlogin() {
             });
 
             // Response ko JSON me convert karo
-            const data = await response.json();
+            const data = await readApiResponse(response);
 
             // Agar signup fail hua to error throw karo
             if (!response.ok)
@@ -133,6 +158,15 @@ function Userlogin() {
 
             // Success message
             alert("Account Created Successfully!");
+            setLoginData({
+                email: data.user.email,
+                password: "",
+            });
+            setSignupData({
+                name: "",
+                email: "",
+                password: "",
+            });
 
             // Signup ke baad automatically Login tab open kar do
             setActiveTab("login");
@@ -328,7 +362,7 @@ function Userlogin() {
                             {/* Email Input */}
                             <div className="mb-3">
                                 <label className="form-label small">
-                                    Work email
+                                    Email
                                 </label>
 
                                 <input
@@ -343,28 +377,49 @@ function Userlogin() {
                             </div>
 
                             {/* Password Input */}
-                            <div className="mb-3">
-                                <label className="form-label small">
-                                    Password
-                                </label>
 
-                                <input
+                            <div className="mb-3">
+                                <label className="form-label small">Password</label>
+                                
+                                {/* Bootstrap input-group se icon aur input ek line me aa jate hain */}
+                                <div className="input-group relative-position">
+                                    <input
                                     className="form-control user-auth-input"
-                                    type="password"
+                                    // 🌟 MAGIC LINE: Agar showPassword true hai toh 'text' dikhao, nahi toh 'password'
+                                    type={showPassword ? "text" : "password"}
                                     name="password"
-                                    value={signupData.password}
-                                    onChange={handleSignupChange}
+                                    // Login form ke liye loginData.password use karein, Signup ke liye signupData.password
+                                    value={activeTab === "login" ? loginData.password : signupData.password}
+                                    onChange={activeTab === "login" ? handleLoginChange : handleSignupChange}
                                     placeholder="Min. 8 characters"
                                     required
-                                />
-                            </div>
+                                    style={{ borderRight: "none" }} // Icon ke sath smoothly jodne ke liye right border hataya
+                                    />
+                                    
+                                    {/* Eye Icon Button */}
+                                    <button
+                                    className="btn btn-outline-secondary d-flex align-items-center justify-content-center"
+                                    type="button"
+                                    style={{
+                                        borderLeft: "none",
+                                        backgroundColor: "var(--bs-body-bg)", // Form input jaisa background rakhne ke liye
+                                        borderColor: "#dee2e6"
+                                    }}
+                                    // Click hone par true ko false aur false ko true karega
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    >
+                                    {/* 🌟 ICON CONDITION: Agar showPassword true hai toh aankh khuli (eye-slash), nahi toh normal eye */}
+                                    <i className={`fa-solid ${showPassword ? "fa-eye-slash" : "fa-eye"}`}></i>
+                                    </button>
+                                </div>
+                                </div>
 
                             {/* Signup Button */}
                             <button
                                 type="submit"
-                                className="btn bgrd w-100 py-2 fw-semibold mb-3"
-                            >
+                                className="btn bgrd w-100 py-2 fw-semibold mb-3">
                                 Create Free Account
+                                
                             </button>
 
                             {/* Terms & Conditions */}

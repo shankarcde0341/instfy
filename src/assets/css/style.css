@@ -74,7 +74,7 @@ a {
 .stitle {
   font-size: clamp(1.85rem, 4vw, 3rem);
   font-weight: 700;
-  color: var(--tx3);
+  color: #b9bacb;
   line-height: 1.14;
   letter-spacing: -0.025em;
   margin-bottom: 14px;
@@ -114,6 +114,20 @@ a {
   border: 1px solid var(--bd);
   border-radius: 18px;
   transition: 0.3s;
+}
+.problem-section .gc h3,
+#features .gc h3,
+#integrations .gc .fw-semibold,
+#pricing .pcard > div:first-child,
+#pricing .pbadge + div,
+#pricing .pamt,
+#pricing .pcard [style*="font-size: 2.2rem"],
+#pricing .pfl {
+  color: #fff !important;
+}
+
+#pricing .pper {
+  color: rgba(255, 255, 255, 0.72) !important;
 }
 .gc:hover {
   border-color: rgba(139, 92, 246, 0.3);
@@ -354,6 +368,12 @@ a {
   position: relative;
   overflow: hidden;
 }
+.stpill > div:first-child {
+  color: #fff;
+}
+.stpill > div:nth-child(2) {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
 .stpill::after {
   content: "";
   position: absolute;
@@ -475,6 +495,7 @@ a {
 }
 .bs2 {
   grid-column: span 2;
+  
 }
 .bt2 {
   grid-row: span 2;
@@ -837,6 +858,7 @@ a {
   color: #34d399;
   margin-top: 1px;
 }
+
 .tav {
   width: 40px;
   height: 40px;
