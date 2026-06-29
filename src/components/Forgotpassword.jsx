@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import React from "react";
 import "../assets/css/Forgotpassword.css";
 
@@ -49,3 +50,22 @@ function Forgotpassword() {
 }
 
 export default Forgotpassword;
+=======
+function forgotpassword(){
+    const swTab = (tab) =>{
+
+        console.log(tab);
+    
+    };
+
+    return(
+        <>
+        
+        </>
+    )
+}
+
+
+
+export default forgotpassword;
+>>>>>>> bd2c4970ea40a370b1ad4704a60486d67a9cedc7

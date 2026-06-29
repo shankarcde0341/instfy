@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 import React from "react";
 import { Link } from "react-router-dom";
+=======
+>>>>>>> bd2c4970ea40a370b1ad4704a60486d67a9cedc7
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
@@ -277,12 +280,21 @@ function Userlogin() {
 
                             {/* Forgot Password Link */}
                             <div className="text-end mb-3">
+<<<<<<< HEAD
                                 <Link
                                     to="/forgot-password"
                                     className="text-decoration-none small user auth link"
                                 >
                                     Forgot password?
                                 </Link>
+=======
+                                <a
+                                    href="#forgot"
+                                    className="text-decoration-none small user-auth-link"
+                                >
+                                    Forgot password?
+                                </a>
+>>>>>>> bd2c4970ea40a370b1ad4704a60486d67a9cedc7
                             </div>
 
                             {/* Login Button */}

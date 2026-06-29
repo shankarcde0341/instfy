@@ -12,7 +12,10 @@ import Navbar from "./components/Navbar";
 import Mainsection from "./components/Mainsection";
 import Footer from "./components/Footer";
 import Userlogin from "./components/Userlogin";
+<<<<<<< HEAD
 import Forgotpassword from "./components/Forgotpassword";
+=======
+>>>>>>> bd2c4970ea40a370b1ad4704a60486d67a9cedc7
 import Dashboard from "./components/Dashboard";
 
 // ProtectedRoute import kiya jo Dashboard ko block karega bina login ke
@@ -49,11 +52,14 @@ function App() {
           {/* Jab user 'Log in' ya 'Get Started' par click karega, toh ye form dikhega */}
           <Route path="/Userlogin" element={<Userlogin />} />
 
+<<<<<<< HEAD
           <Route
                 path="/forgot-password"
                 element={<Forgotpassword />}
           />
 
+=======
+>>>>>>> bd2c4970ea40a370b1ad4704a60486d67a9cedc7
           {/* SECURE DASHBOARD ROUTE (Path: "/Dashboard") */}
           {/* Humne <Dashboard /> ko <ProtectedRoute> ke andar band (wrap) kar diya hai. */}
           {/* Iska matlab agar user logged in nahi hoga, toh ye use automatic "/Userlogin" par bhej dega */}
